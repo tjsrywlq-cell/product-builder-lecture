@@ -1,14 +1,60 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotDeal Lab | 최저가 핫딜 정보</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <header class="header">
+        <div class="container header-inner">
+            <h1 class="logo">HotDeal <span>Lab</span></h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="검색어를 입력하세요 (예: 아이폰, 나이키)">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="user-nav">
+                <a href="#"><i class="far fa-user"></i> 로그인</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="category-wrapper">
+        <div class="container">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="category-tab active" data-category="all">전체</button>
+                <button class="category-tab" data-category="fashion">패션</button>
+                <button class="category-tab" data-category="tech">테크/가전</button>
+                <button class="category-tab" data-category="living">생활/식품</button>
+                <button class="category-tab" data-category="beauty">뷰티</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container container">
+        <div class="list-header">
+            <h2 id="currentCategoryTitle">실시간 인기 핫딜</h2>
+            <div class="sort-options">
+                <span class="active">최신순</span>
+                <span>추천순</span>
+                <span>가격순</span>
+            </div>
+        </div>
+
+        <div id="dealList" class="deal-list">
+            <!-- Deals will be rendered here -->
+            <div class="loading">핫딜 정보를 불러오는 중...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HotDeal Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
 </body>
 </html>
